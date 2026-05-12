@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kyy Pedia</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+width:100%;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+background:#000;
+}
+
+/* BACKGROUND FULL */
+.bg{
+position:fixed;
+inset:0;
+background:url('https://f.top4top.io/p_3784iuyc11.jpg') center center/cover no-repeat;
+z-index:-3;
+transform:scale(1.1);
+filter:brightness(.8);
+}
+
+/* DARK OVERLAY */
+.overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.25);
+z-index:-2;
+backdrop-filter:blur(2px);
+}
+
+/* MAIN CARD */
+.container{
+width:390px;
+max-height:92vh;
+padding:35px 25px;
+border-radius:35px;
+
+background:rgba(255,255,255,0.10);
+
+backdrop-filter:blur(18px);
+-webkit-backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,0.18);
+
+box-shadow:
+0 8px 32px rgba(0,0,0,0.25),
+inset 0 0 1px rgba(255,255,255,0.5);
+
+overflow-y:auto;
+position:relative;
+}
+
+/* SCROLL */
+.container::-webkit-scrollbar{
+display:none;
+}
+
+/* MENU */
+.menu{
+position:absolute;
+top:20px;
+right:20px;
+width:35px;
+height:35px;
+border-radius:12px;
+display:flex;
+justify-content:center;
+align-items:center;
+cursor:pointer;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+}
+
+.menu span{
+position:absolute;
+width:16px;
+height:2px;
+background:white;
+border-radius:20px;
+}
+
+.menu span:nth-child(1){
+transform:translateY(-5px);
+}
+
+.menu span:nth-child(3){
+transform:translateY(5px);
+}
+
+/* DROPDOWN */
+.dropdown{
+position:absolute;
+top:65px;
+right:20px;
+width:120px;
+padding:10px;
+border-radius:18px;
+display:none;
+flex-direction:column;
+gap:8px;
+
+background:rgba(255,255,255,0.12);
+
+backdrop-filter:blur(15px);
+
+border:1px solid rgba(255,255,255,0.18);
+}
+
+.dropdown a{
+text-decoration:none;
+color:white;
+font-size:13px;
+padding:10px;
+border-radius:12px;
+transition:.2s;
+}
+
+.dropdown a:hover{
+background:rgba(255,255,255,0.08);
+}
+
+/* PROFILE */
+.profile{
+width:125px;
+height:125px;
+border-radius:50%;
+overflow:hidden;
+margin:auto;
+border:3px solid rgba(255,255,255,0.8);
+
+box-shadow:
+0 5px 25px rgba(0,0,0,0.35);
+}
+
+.profile img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* TITLE */
+.title{
+text-align:center;
+margin-top:20px;
+color:white;
+font-size:48px;
+font-family:'Cormorant Garamond',serif;
+font-weight:600;
+}
+
+.subtitle{
+text-align:center;
+color:rgba(255,255,255,0.85);
+font-size:14px;
+letter-spacing:4px;
+margin-top:8px;
+margin-bottom:30px;
+}
+
+/* BUTTONS */
+.links{
+display:flex;
+flex-direction:column;
+gap:16px;
+}
+
+.links a{
+text-decoration:none;
+color:white;
+
+padding:18px;
+border-radius:999px;
+
+font-size:15px;
+font-weight:500;
+letter-spacing:1px;
+
+text-align:center;
+
+background:rgba(255,255,255,0.14);
+
+backdrop-filter:blur(12px);
+
+border:1px solid rgba(255,255,255,0.16);
+
+box-shadow:
+inset 0 0 1px rgba(255,255,255,0.4),
+0 4px 18px rgba(0,0,0,0.12);
+
+transition:.25s;
+}
+
+.links a:hover{
+transform:scale(1.03);
+background:rgba(255,255,255,0.20);
+}
+
+/* FOOTER */
+.footer{
+text-align:center;
+margin-top:30px;
+font-size:12px;
+color:rgba(255,255,255,0.8);
+}
+
+/* RESPONSIVE LOCK */
+@media(max-width:500px){
+
+.container{
+width:92%;
+max-width:390px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<div class="container">
+
+<div class="menu" onclick="toggleMenu()">
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+<div class="dropdown" id="dropdown">
+<a href="#">Report</a>
+<a href="#">Owner</a>
+<a href="#">Creator</a>
+</div>
+
+<div class="profile">
+<img src="https://a.top4top.io/p_3784s43m81.jpg">
+</div>
+
+<div class="title">𝑲𝒚𝒚𝟒𝒀𝒐𝒖 𝑺𝒕𝒐𝒓𝒆</div>
+
+<div class="subtitle">
+Kyy Store
+</div>
+
+<div class="links">
+
+<a href="#">JB1 KyyStore</a>
+<a href="#">JB2 KyyStore</a>
+<a href="#">JB3 KyyStore</a>
+<a href="#">Whatsapp Admin Kyy</a>
+<a href="#">Stock All Game KyyStore</a>
+
+</div>
+
+<div class="footer">
+© @Kyy4You/LinksKyy.com
+</div>
+
+</div>
+
+<script>
+
+const dropdown = document.getElementById('dropdown');
+
+function toggleMenu(){
+
+dropdown.style.display =
+dropdown.style.display === 'flex'
+? 'none'
+: 'flex';
+
+}
+
+document.addEventListener('click',function(e){
+
+const menu = document.querySelector('.menu');
+
+if(
+!menu.contains(e.target)
+&&
+!dropdown.contains(e.target)
+){
+dropdown.style.display = 'none';
+}
+
+});
+
+</script>
+
+</body>
+</html>
